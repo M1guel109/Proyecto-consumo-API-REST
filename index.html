@@ -1,76 +1,120 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Pokedex - Diseño</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <header class="topbar">
-            <button id="backBtn" class="topbar__back">←</button>
-            <div class="topbar__title">Pokédex</div>
-        </header>
 
-        <main class="pokedex">
-            <section class="pokedex__content">
-                <!-- Columna izquierda: detalles básicos -->
-                <aside class="pokedex__left">
-                    <ul class="details">
-                        <li><strong>ID</strong> <span id="pokemonId">#-</span></li>
-                        <li><strong>Altura</strong> <span id="pokemonHeight">-</span></li>
-                        <li><strong>Peso</strong> <span id="pokemonWeight">-</span></li>
-                        <li><strong>Habilidades</strong> <div id="pokemonAbilities" class="badges">-</div></li>
-                        <li><strong>Tipo</strong> <div id="pokemonTypes" class="badges">-</div></li>
-                        <li><strong>Formas</strong> <div id="pokemonForms" class="badges">-</div></li>
-                    </ul>
-                </aside>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex Tech</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
 
-                <!-- Columna central: imagen y nombre -->
-                <section class="pokedex__center">
-                    <h1 id="pokemonName">-</h1>
-                    <div class="pokedex__center-sub">Pokémon Cielo</div>
-                    <div class="pokedex__image-wrap" id="imageWrap">
-                        <div id="loader" class="loader hidden"></div>
-                        <img id="pokemonImage" src="" alt="Imagen de Pokémon" />
-                    </div>
-                </section>
+<body>
 
-                <!-- Columna derecha: estadísticas -->
-                <aside class="pokedex__right">
-                    <div class="stats">
-                        <div class="stat"><span>PS</span><div class="bar"><div id="stat-hp-fill" class="bar__fill"></div></div><span id="stat-hp" class="stat__val">-</span></div>
-                        <div class="stat"><span>Ataque</span><div class="bar"><div id="stat-attack-fill" class="bar__fill"></div></div><span id="stat-attack" class="stat__val">-</span></div>
-                        <div class="stat"><span>Defensa</span><div class="bar"><div id="stat-defense-fill" class="bar__fill"></div></div><span id="stat-defense" class="stat__val">-</span></div>
-                        <div class="stat"><span>Ataque Sp.</span><div class="bar"><div id="stat-sp-attack-fill" class="bar__fill"></div></div><span id="stat-sp-attack" class="stat__val">-</span></div>
-                        <div class="stat"><span>Defensa Sp.</span><div class="bar"><div id="stat-sp-defense-fill" class="bar__fill"></div></div><span id="stat-sp-defense" class="stat__val">-</span></div>
-                        <div class="stat"><span>Velocidad</span><div class="bar"><div id="stat-speed-fill" class="bar__fill"></div></div><span id="stat-speed" class="stat__val">-</span></div>
-                        <div class="stat"><span>Total</span><div class="bar"><div id="stat-total-fill" class="bar__fill"></div></div><span id="stat-total" class="stat__val">-</span></div>
-                    </div>
-                </aside>
-            </section>
-
-            <section class="pokedex__controls">
-                <button id="prevBtn" class="btn">← Anterior</button>
-                <button id="randomBtn" class="btn btn--random">Aleatorio</button>
-                <button id="nextBtn" class="btn">Siguiente →</button>
-            </section>
-
-            <footer class="pokedex__footer">
-                <button id="evoBtn" class="btn btn--evo">CADENA DE EVOLUCIÓN</button>
-            </footer>
-        </main>
-
-        <!-- Modal simple para mostrar cadena de evolución -->
-        <div id="evoModal" class="modal hidden">
-            <div class="modal__content">
-                <button id="modalClose" class="modal__close">✕</button>
-                <h3>Cadena de evolución</h3>
-                <div id="evoContent" class="evo-list">Cargando...</div>
+    <main class="pokedex-device">
+        <div class="device-top">
+            <div class="camera-lens"></div>
+            <div class="small-lights">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
             </div>
         </div>
 
-        <script src="app.js"></script>
-    </body>
+        <div class="pokedex-screen">
+            <header class="topbar">
+                <button id="backBtn" class="topbar__back"><i class="arrow-icon"></i> Volver</button>
+                <div class="topbar__title">POKÉDEX OS v3.0</div>
+            </header>
+
+            <div class="pokedex__content">
+                <aside class="pokedex__left">
+                    <div class="data-panel">
+                        <h3>Datos</h3>
+                        <ul class="details">
+                            <li><strong>ID:</strong> <span id="pokemonId" class="data-value">...</span></li>
+                            <li><strong>Altura:</strong> <span id="pokemonHeight" class="data-value">...</span></li>
+                            <li><strong>Peso:</strong> <span id="pokemonWeight" class="data-value">...</span></li>
+                            <li><strong>Habilidades:</strong>
+                                <div id="pokemonAbilities" class="badges">...</div>
+                            </li>
+                            <li><strong>Tipo:</strong>
+                                <div id="pokemonTypes" class="badges">...</div>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <section class="pokedex__center">
+                    <h1 id="pokemonName">Cargando...</h1>
+                    <div class="pokedex__image-container">
+                        <div class="hologram-effect"></div>
+                        <div id="loader" class="loader"></div>
+                        <img id="pokemonImage" src="" alt="" />
+                    </div>
+                </section>
+
+                <aside class="pokedex__right">
+                    <div class="data-panel">
+                        <h3>Estadísticas</h3>
+                        <div class="stats">
+                            <div class="stat-row"><span>PS</span>
+                                <div class="bar-container">
+                                    <div id="stat-hp-fill" class="bar-fill hp"></div>
+                                </div><span id="stat-hp">0</span>
+                            </div>
+                            <div class="stat-row"><span>ATK</span>
+                                <div class="bar-container">
+                                    <div id="stat-attack-fill" class="bar-fill atk"></div>
+                                </div><span id="stat-attack">0</span>
+                            </div>
+                            <div class="stat-row"><span>DEF</span>
+                                <div class="bar-container">
+                                    <div id="stat-defense-fill" class="bar-fill def"></div>
+                                </div><span id="stat-defense">0</span>
+                            </div>
+                            <div class="stat-row"><span>S.ATK</span>
+                                <div class="bar-container">
+                                    <div id="stat-sp-attack-fill" class="bar-fill satk"></div>
+                                </div><span id="stat-sp-attack">0</span>
+                            </div>
+                            <div class="stat-row"><span>S.DEF</span>
+                                <div class="bar-container">
+                                    <div id="stat-sp-defense-fill" class="bar-fill sdef"></div>
+                                </div><span id="stat-sp-defense">0</span>
+                            </div>
+                            <div class="stat-row"><span>VEL</span>
+                                <div class="bar-container">
+                                    <div id="stat-speed-fill" class="bar-fill spd"></div>
+                                </div><span id="stat-speed">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <section class="pokedex__controls">
+                <button id="prevBtn" class="d-pad-btn">Prev</button>
+                <div class="action-buttons">
+                    <button id="randomBtn" class="round-btn blue">Scan</button>
+                    <button id="evoBtn" class="round-btn green">Evo</button>
+                </div>
+                <button id="nextBtn" class="d-pad-btn">Next</button>
+            </section>
+        </div>
+    </main>
+
+    <div id="evoModal" class="modal hidden">
+        <div class="modal__content">
+            <button id="modalClose" class="modal__close">✕</button>
+            <h3>Cadena Evolutiva</h3>
+            <div id="evoContent" class="evo-list">Cargando datos genéticos...</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
 </html>
